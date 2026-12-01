@@ -1,0 +1,10 @@
+.ipynb_checkpoints/
+.virtual_documents/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+# data/   <- sirf tab uncomment kar jab dataset badi ho
