@@ -18,8 +18,54 @@
 4. Split the data into 80% training and 20% testing sets.
 5. Trained a model using Scikit-learn `LinearRegression()`.
 6. Predicted charges on the test set and evaluated the results.
+7. Explored Feature Engineering techniques to improve model performance.
+8. Compared training and testing R² scores to understand underfitting   and overfitting.
+
+## Feature Engineering
+
+Applied feature engineering to improve model performance.
+
+### 1. One-Hot Encoding
+- Converted `region` into numerical columns using `pd.get_dummies()`.
+- Encoded `sex` and `smoker` into binary values.
+
+### 2. Interaction Features
+Created new features:
+```python
+X["age_smoker"] = X["age"] * X["smoker"]
+X["bmi_smoker"] = X["bmi"] * X["smoker"]
+```
 
 ## Model Results
+
+| Metric | Initial Model | Feature-Engineered Model |
+|---|---:|---:|
+| Training R² | — | **0.8341** |
+| Testing R² | **0.7811** | **0.8652** |
+| Adjusted R² | **0.7770** | — |
+
+The test R² improved from **0.7811 to 0.8652** after feature engineering.
+
+## Underfitting & Overfitting
+
+- **Underfitting:** Training R² is low and Testing R² is also low.
+- **Overfitting:** Training R² is high, but Testing R² is significantly lower.
+
+### Model Evaluation
+```python
+y_train_pred = model.predict(X_train)
+
+r2_train = r2_score(y_train, y_train_pred)
+r2_test = r2_score(y_test, y_pred)
+
+print("Training R²:", r2_train)
+print("Testing R²:", r2_test)
+```
+
+**Observation:** Training R² = 0.8341 and Testing R² = 0.8652. The current results do not show the usual pattern of overfitting.
+
+## Model Resultsjo reamde kare hai usko chaeck kese kare file me 
+
 
 | Metric | Result |
 |---|---:|
